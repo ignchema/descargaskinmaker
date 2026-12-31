@@ -67,7 +67,7 @@ document.querySelectorAll("header,.bloque,nav a").forEach(e=>{
   e.addEventListener("pointerenter",ev=>{if(ev.pointerType==="mouse")sonar(sPasar)});
   e.addEventListener("click",()=>sonar(sClick));
 });
-</script><style>nav a,nav a *{cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAoElEQVR4nO2V0QnAIAxETekeLuR6zuSHG7hM+mdTSaTYlqOQ9yUaw3FHlIINizVN6h6xfdX4NwJGa7vtzGcCRJeyV+OAO+ACXMBuHZRS+nqYCNbqw+J0wB2AC9iDeHxSSv2gtaZekHFIhmhuxwF3AC7AnIJaq7pvRbMK3AG4APM7lhMhiTGq+znnWV8TuANwATOrrDd/pZcJ3AG4AMdxnAMMcR3ozPIspwAAAABJRU5ErkJggg==) 7 0,pointer}</style>
+</script><style>nav a,nav a *,#regalo,#regalo *{cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAoElEQVR4nO2V0QnAIAxETekeLuR6zuSHG7hM+mdTSaTYlqOQ9yUaw3FHlIINizVN6h6xfdX4NwJGa7vtzGcCRJeyV+OAO+ACXMBuHZRS+nqYCNbqw+J0wB2AC9iDeHxSSv2gtaZekHFIhmhuxwF3AC7AnIJaq7pvRbMK3AG4APM7lhMhiTGq+znnWV8TuANwATOrrDd/pZcJ3AG4AMdxnAMMcR3ozPIspwAAAABJRU5ErkJggg==) 7 0,pointer}</style>
 <button id="bm" type="button" hidden aria-pressed="false">Música: sí</button>
 <style>#bm{position:fixed;right:12px;bottom:12px;border:0;border-radius:10px;padding:10px 14px;background:rgb(39,39,75);color:#fff;font:12px MC,monospace;box-shadow:5px 7px 18px #0005}</style>
 <script>
@@ -82,4 +82,52 @@ bm.addEventListener("click",()=>{
   bm.textContent=quiere?"Música: sí":"Música: no";
   bm.setAttribute("aria-pressed",String(!quiere));
 });
-</script></body></html>
+</script><button id="regalo" type="button" aria-label="Abrir el regalo">
+<span class="papel a"></span><span class="papel b"></span><span class="papel c"></span><span class="papel d"></span>
+<span class="liston v"></span><span class="liston h"></span>
+<span class="mono"><span></span><span></span><span></span></span>
+<span class="aviso">Toca para abrir</span>
+</button>
+<style>
+#regalo{position:fixed;inset:0;z-index:8;width:100%;height:100%;border:0;padding:0;background:none;color:#fff;font:16px MC,monospace;overflow:hidden}
+#regalo span{position:absolute;transition:transform .8s ease-in .25s,opacity .4s}
+.papel{width:50%;height:50%;background:repeating-linear-gradient(45deg,rgb(39,39,75) 0 24px,rgb(52,52,98) 24px 48px)}
+.a{left:0;top:0}.b{right:0;top:0}.c{left:0;bottom:0}.d{right:0;bottom:0}
+.liston{background:linear-gradient(45deg,rgb(0,236,170),rgb(54,88,240));box-shadow:0 0 18px #0008}
+.v{left:calc(50% - 24px);top:0;width:48px;height:100%}
+.h{top:calc(50% - 24px);left:0;height:48px;width:100%}
+.mono{left:50%;top:50%}
+.mono span{background:linear-gradient(45deg,rgb(0,236,170),rgb(54,88,240));box-shadow:3px 5px 12px #0006}
+.mono span:nth-child(1),.mono span:nth-child(2){width:90px;height:56px;top:-58px;border:14px solid rgb(0,236,170);background:rgb(43,43,80);border-radius:50% 50% 12px 50%}
+.mono span:nth-child(1){left:-96px;rotate:18deg}
+.mono span:nth-child(2){left:6px;rotate:-18deg;scale:-1 1}
+.mono span:nth-child(3){width:56px;height:56px;left:-28px;top:-28px;border-radius:12px}
+.aviso{left:50%;top:calc(50% + 70px);translate:-50% 0;white-space:nowrap;padding:12px 18px;border-radius:10px;background:rgb(43,43,80)}
+#regalo.abierto{pointer-events:none}
+#regalo.abierto .mono span{transform:scale(0) rotate(200deg);transition-delay:0s;opacity:0}
+#regalo.abierto .aviso{opacity:0;transition-delay:0s}
+#regalo.abierto .v{transform:translateY(-100%)}
+#regalo.abierto .h{transform:translateX(100%)}
+#regalo.abierto .a{transform:translate(-101%,-101%)}
+#regalo.abierto .b{transform:translate(101%,-101%)}
+#regalo.abierto .c{transform:translate(-101%,101%)}
+#regalo.abierto .d{transform:translate(101%,101%)}
+@media(prefers-reduced-motion:reduce){#regalo span{transition-duration:0s;transition-delay:0s}}
+</style>
+<script>
+const regalo=document.getElementById("regalo");
+regalo.addEventListener("click",()=>{
+  sonar(sClick);
+  regalo.classList.add("abierto");
+  setTimeout(()=>regalo.remove(),1200);
+},{once:true});
+</script><style>
+.papel{background:conic-gradient(#27274b 25%,#343462 0 50%,#2d2d55 0 75%,#3a3a6c 0) 0 0/48px 48px}
+.liston{background:repeating-linear-gradient(45deg,#00ecaa 0 12px,#00c9b4 12px 24px);box-shadow:none}
+.v{border-inline:6px solid #1c2a7a}.h{border-block:6px solid #1c2a7a}
+.mono span:nth-child(1){width:10px;height:10px;left:-55px;top:-45px;rotate:none;border:0;border-radius:0;background:transparent;box-shadow:0px 0px 0 #1c2a7a,10px 0px 0 #1c2a7a,20px 0px 0 #1c2a7a,80px 0px 0 #1c2a7a,90px 0px 0 #1c2a7a,100px 0px 0 #1c2a7a,0px 10px 0 #1c2a7a,10px 10px 0 #00ecaa,20px 10px 0 #00ecaa,30px 10px 0 #1c2a7a,70px 10px 0 #1c2a7a,80px 10px 0 #00ecaa,90px 10px 0 #00ecaa,100px 10px 0 #1c2a7a,0px 20px 0 #1c2a7a,10px 20px 0 #00ecaa,20px 20px 0 #00ecaa,30px 20px 0 #00ecaa,40px 20px 0 #1c2a7a,60px 20px 0 #1c2a7a,70px 20px 0 #00ecaa,80px 20px 0 #00ecaa,90px 20px 0 #00ecaa,100px 20px 0 #1c2a7a,0px 30px 0 #1c2a7a,10px 30px 0 #00ecaa,20px 30px 0 #00ecaa,30px 30px 0 #00ecaa,40px 30px 0 #00ecaa,50px 30px 0 #1c2a7a,60px 30px 0 #00ecaa,70px 30px 0 #00ecaa,80px 30px 0 #00ecaa,90px 30px 0 #00ecaa,100px 30px 0 #1c2a7a,10px 40px 0 #1c2a7a,20px 40px 0 #1c2a7a,30px 40px 0 #1c2a7a,40px 40px 0 #1c2a7a,50px 40px 0 #00ecaa,60px 40px 0 #1c2a7a,70px 40px 0 #1c2a7a,80px 40px 0 #1c2a7a,90px 40px 0 #1c2a7a,30px 50px 0 #1c2a7a,40px 50px 0 #00ecaa,50px 50px 0 #1c2a7a,60px 50px 0 #00ecaa,70px 50px 0 #1c2a7a,20px 60px 0 #1c2a7a,30px 60px 0 #00ecaa,40px 60px 0 #1c2a7a,60px 60px 0 #1c2a7a,70px 60px 0 #00ecaa,80px 60px 0 #1c2a7a,20px 70px 0 #1c2a7a,30px 70px 0 #1c2a7a,70px 70px 0 #1c2a7a,80px 70px 0 #1c2a7a}
+.mono span:nth-child(2),.mono span:nth-child(3){display:none}
+#regalo .aviso{border-radius:0;background:#6f6f6f;border:4px solid;border-color:#aaa #3f3f3f #3f3f3f #aaa;outline:3px solid #000;text-shadow:2px 2px 0 #000}
+#regalo:hover .aviso,#regalo:focus-visible .aviso{background:#6b7bd0;color:#ffffa0}
+#regalo span{transition-timing-function:steps(10)}
+</style></body></html>
